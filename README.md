@@ -1,19 +1,187 @@
-# React + Vite
+# TEJAS.DEV — Personal Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+<p align="center">
+  <img src="public/favicon.svg" alt="TEJAS.DEV Logo" width="80" />
+</p>
 
-Currently, two official plugins are available:
+<h3 align="center">A Developer Portfolio Built to Showcase My Journey, Skills & Projects</h3>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<p align="center">
+  <a href="https://tejas-dev-portfolio.vercel.app">Live Portfolio</a> •
+  <a href="https://github.com/TejasTalele23">GitHub Profile</a> •
+  <a href="https://www.linkedin.com/in/tejastalele">LinkedIn</a>
+</p>
 
-## React Compiler
+---
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## About the Project
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+**TEJAS.DEV** is my personal developer portfolio, designed and developed to showcase my technical skills, academic journey, projects, and interests in software development.
 
-## Expanding the Oxlint configuration
+The portfolio features a modern, futuristic developer-inspired interface with a dark theme, electric-blue accents, interactive animations, and 3D elements.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+It serves as my digital professional identity and a central place for recruiters, developers, and collaborators to explore my work.
+
+**Live Website:** https://tejas-dev-portfolio.vercel.app
+
+## Features
+
+- **Modern UI:** Dark developer-inspired design with electric-blue accents.
+- **Interactive Hero Section:** Animated introduction with dynamic professional roles.
+- **3D Visual Experience:** Animated 3D elements using Three.js and React Three Fiber.
+- **Interactive Terminal:** Terminal-inspired interface with commands to explore portfolio information.
+- **About Me:** Introduction, professional interests, and academic background.
+- **Career Timeline:** Visual representation of my educational journey.
+- **Technical Skills:** Organized overview of programming languages, frameworks, databases, and development tools.
+- **Projects Showcase:** Highlights selected projects with descriptions and technologies.
+- **Contact Section:** Contact information and email-based contact form.
+- **Responsive Design:** Layout designed to adapt to different screen sizes.
+- **Custom Favicon:** Personalized TEJAS.DEV browser icon.
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, HTML5, CSS3 |
+| Build Tool | Vite |
+| Animations | Framer Motion |
+| 3D Graphics | Three.js, React Three Fiber, React Three Drei |
+| Icons | Lucide React, Custom SVG Icons |
+| Deployment | Vercel |
+| Version Control | Git, GitHub |
+
+## Project Structure
+
+```text
+tejas-portfolio/
+│
+├── public/
+│   ├── favicon.svg
+│   └── icons.svg
+│
+├── src/
+│   ├── assets/
+│   │
+│   ├── components/
+│   │   ├── About.jsx
+│   │   ├── About.css
+│   │   ├── Contact.jsx
+│   │   ├── Contact.css
+│   │   ├── Footer.jsx
+│   │   ├── Footer.css
+│   │   ├── Hero.jsx
+│   │   ├── Hero.css
+│   │   ├── InteractiveTerminal.jsx
+│   │   ├── InteractiveTerminal.css
+│   │   ├── Journey.jsx
+│   │   ├── Journey.css
+│   │   ├── Navbar.jsx
+│   │   ├── Navbar.css
+│   │   ├── Projects.jsx
+│   │   ├── Projects.css
+│   │   ├── Scene3D.jsx
+│   │   ├── Scene3D.css
+│   │   ├── Skills.jsx
+│   │   └── Skills.css
+│   │
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+│
+├── .gitignore
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## Getting Started
+
+Follow these instructions to run the project locally.
+
+### Prerequisites
+
+Make sure you have installed:
+
+- [Node.js](https://nodejs.org/)
+- npm (included with Node.js)
+- Git
+- A code editor such as Visual Studio Code
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/TejasTalele23/tejas-dev-portfolio.git
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd tejas-dev-portfolio
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Start the development server**
+
+```bash
+npm run dev
+```
+
+**5. Open the local website**
+
+Visit:
+
+```text
+http://localhost:5173
+```
+
+### Production Build
+
+To create an optimized production build:
+
+```bash
+npm run build
+```
+
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Deployment
+
+The portfolio is deployed using **Vercel**.
+
+Live URL:
+
+https://tejas-dev-portfolio.vercel.app
+
+## About Me
+
+I'm **Tejas Ulhas Talele**, a Computer Engineering graduate from the University of Mumbai and currently pursuing the PG Certificate Programme in Advanced Computing (PGCP-AC) at C-DAC.
+
+I'm interested in software engineering, Java development, backend technologies, data structures and algorithms, and building practical applications.
+
+I enjoy learning new technologies, solving programming problems, and developing projects that strengthen my software development skills.
+
+## Connect With Me
+
+- **Portfolio:** https://tejas-dev-portfolio.vercel.app
+- **GitHub:** https://github.com/TejasTalele23
+- **LinkedIn:** https://www.linkedin.com/in/tejastalele
+- **Email:** tejastalele23@gmail.com
+
+---
+
+<p align="center">
+  Designed & Developed by <strong>Tejas Talele</strong>
+  <br />
+  <sub>Building, Learning & Growing — One Commit at a Time.</sub>
+</p>
