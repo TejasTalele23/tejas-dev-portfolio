@@ -6,10 +6,55 @@ import {
   Image,
   FileText,
   Activity,
+  Code2,
+  Users,
+  History,
+  MessageSquare,
+  Play,
+  Database,
 } from "lucide-react";
 import "./Projects.css";
 
-const features = [
+const editorFeatures = [
+  {
+    icon: Users,
+    title: "Real-Time Collaboration",
+    description:
+      "Synchronizes edits and collaborator cursors using Yjs CRDT and WebSockets.",
+  },
+  {
+    icon: Code2,
+    title: "Multi-File Workspace",
+    description:
+      "Create, rename, switch and delete files with automatic language detection.",
+  },
+  {
+    icon: History,
+    title: "Version History",
+    description:
+      "Save named snapshots and restore previous versions of your code.",
+  },
+  {
+    icon: MessageSquare,
+    title: "Room Chat & Spectator Mode",
+    description:
+      "Communicate inside rooms and share read-only workspace links.",
+  },
+  {
+    icon: Play,
+    title: "Code Execution & Live Preview",
+    description:
+      "Run JavaScript and preview HTML, CSS and JavaScript projects.",
+  },
+  {
+    icon: BrainCircuit,
+    title: "AI Pair Programmer",
+    description:
+      "Get AI-powered coding assistance using the active file and prompt.",
+  },
+];
+
+const asdFeatures = [
   {
     icon: BrainCircuit,
     title: "Multimodal Screening",
@@ -50,6 +95,225 @@ function GithubIcon() {
   );
 }
 
+function ProjectCard({
+  number,
+  status,
+  category,
+  title,
+  highlightedTitle,
+  description,
+  features,
+  technologies,
+  github,
+  children,
+  disclaimer,
+}) {
+  return (
+    <motion.article
+      className="featured-project"
+      initial={{ opacity: 0, y: 35 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.7 }}
+    >
+      <div className="project-topline">
+        <span>PROJECT // {number}</span>
+        <span className="project-status">{status}</span>
+      </div>
+
+      <div className="project-content">
+        <div className="project-info">
+          <p className="project-category">{category}</p>
+
+          <h3>
+            {title}
+            <span> {highlightedTitle}</span>
+          </h3>
+
+          <p className="project-description">{description}</p>
+
+          <div className="project-features">
+            {features.map((feature) => {
+              const Icon = feature.icon;
+
+              return (
+                <div className="project-feature" key={feature.title}>
+                  <div className="project-feature-icon">
+                    <Icon size={18} />
+                  </div>
+
+                  <div>
+                    <h4>{feature.title}</h4>
+                    <p>{feature.description}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="project-tech">
+            {technologies.map((tech) => (
+              <span key={tech}>{tech}</span>
+            ))}
+          </div>
+
+          <div className="project-actions">
+            <a
+              href={github}
+              target="_blank"
+              rel="noreferrer"
+              className="project-github"
+            >
+              <GithubIcon />
+              View on GitHub
+              <ArrowUpRight size={17} />
+            </a>
+          </div>
+        </div>
+
+        {children}
+      </div>
+
+      {disclaimer && (
+        <p className="project-disclaimer">{disclaimer}</p>
+      )}
+    </motion.article>
+  );
+}
+
+function EditorPreview() {
+  return (
+    <div className="project-visual">
+      <div className="project-visual-header">
+        <span className="visual-dot"></span>
+        <span>COLLABORATIVE WORKSPACE</span>
+        <span className="visual-live">LIVE ROOM</span>
+      </div>
+
+      <div className="editor-visual-body">
+        <div className="editor-toolbar">
+          <span>workspace / main</span>
+
+          <div className="editor-users">
+            <span className="editor-user">T</span>
+            <span className="editor-user">A</span>
+            <span className="editor-user">J</span>
+          </div>
+        </div>
+
+        <div className="editor-workspace">
+          <div className="editor-sidebar">
+            <p className="editor-sidebar-title">EXPLORER</p>
+            <div className="editor-file active">JS index.js</div>
+            <div className="editor-file">CSS style.css</div>
+            <div className="editor-file">HTML app.html</div>
+          </div>
+
+          <div className="editor-code">
+            <div className="editor-code-line">
+              <span className="editor-line-number">1</span>
+              <span>
+                <span className="code-keyword">const</span> editor = {"{"}
+              </span>
+            </div>
+
+            <div className="editor-code-line">
+              <span className="editor-line-number">2</span>
+              <span>
+                {"  "}name: <span className="code-string">"Tejas"</span>,
+              </span>
+            </div>
+
+            <div className="editor-code-line">
+              <span className="editor-line-number">3</span>
+              <span>
+                {"  "}mode: <span className="code-string">"collaborative"</span>,
+              </span>
+            </div>
+
+            <div className="editor-code-line">
+              <span className="editor-line-number">4</span>
+              <span>
+                {"  "}
+                <span className="code-function">sync</span>: () =&gt; {"{"}
+              </span>
+            </div>
+
+            <div className="editor-code-line">
+              <span className="editor-line-number">5</span>
+              <span>
+                {"    "}
+                <span className="code-keyword">return</span>{" "}
+                <span className="code-string">"in sync"</span>;
+                <span className="editor-cursor"></span>
+              </span>
+            </div>
+
+            <div className="editor-code-line">
+              <span className="editor-line-number">6</span>
+              <span>{"  }"}</span>
+            </div>
+
+            <div className="editor-code-line">
+              <span className="editor-line-number">7</span>
+              <span>{"};"}</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="editor-statusbar">
+          <span>YJS · WEBSOCKET CONNECTED</span>
+          <span>JAVASCRIPT</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ASDPreview() {
+  return (
+    <div className="project-visual">
+      <div className="project-visual-header">
+        <span className="visual-dot"></span>
+        <span>ASD SCREENING SYSTEM</span>
+        <span className="visual-live">PROJECT</span>
+      </div>
+
+      <div className="project-visual-body">
+        <div className="visual-main-icon">
+          <BrainCircuit size={65} strokeWidth={1.2} />
+        </div>
+
+        <p className="visual-title">Multimodal Analysis</p>
+        <p className="visual-subtitle">
+          Facial + Behavioral Assessment
+        </p>
+
+        <div className="visual-analysis">
+          <div>
+            <span>FACIAL ANALYSIS</span>
+            <div className="visual-bar">
+              <span style={{ width: "85%" }}></span>
+            </div>
+          </div>
+
+          <div>
+            <span>QUESTIONNAIRE</span>
+            <div className="visual-bar">
+              <span style={{ width: "72%" }}></span>
+            </div>
+          </div>
+        </div>
+
+        <div className="visual-footer">
+          <span>ML MODEL</span>
+          <span>DEEP LEARNING MODEL</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Projects() {
   return (
     <section id="projects" className="projects-section container">
@@ -72,137 +336,53 @@ function Projects() {
         </p>
       </motion.div>
 
-      <motion.article
-        className="featured-project"
-        initial={{ opacity: 0, y: 35 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.7 }}
-      >
-        <div className="project-topline">
-          <span>FEATURED PROJECT // 001</span>
-          <span className="project-status">
-            Academic Project
-          </span>
-        </div>
+      <div className="projects-list">
+        <ProjectCard
+          number="001"
+          status="Full-Stack Project"
+          category="REAL-TIME SYSTEMS / FULL-STACK DEVELOPMENT"
+          title="Real-Time Collaborative"
+          highlightedTitle="Code Editor"
+          description="A full-stack collaborative coding workspace where multiple users can edit code together in real time, manage files, communicate, restore snapshots and run code in a shared environment."
+          features={editorFeatures}
+          technologies={[
+            "React",
+            "TypeScript",
+            "CodeMirror 6",
+            "Yjs",
+            "WebSockets",
+            "Node.js",
+            "LevelDB",
+            "Docker",
+            "Caddy",
+          ]}
+          github="https://github.com/TejasTalele23/Real-Time-Collaborative-Code-Editor/tree/main"
+        >
+          <EditorPreview />
+        </ProjectCard>
 
-        <div className="project-content">
-          <div className="project-info">
-            <p className="project-category">
-              MACHINE LEARNING / DEEP LEARNING
-            </p>
-
-            <h3>
-              Autism Spectrum Disorder
-              <span> Prediction System</span>
-            </h3>
-
-            <p className="project-description">
-              A web-based multimodal screening application
-              designed to support early ASD risk assessment
-              using facial image analysis and behavioral
-              questionnaire data.
-            </p>
-
-            <div className="project-features">
-              {features.map((feature) => {
-                const Icon = feature.icon;
-
-                return (
-                  <div
-                    className="project-feature"
-                    key={feature.title}
-                  >
-                    <div className="project-feature-icon">
-                      <Icon size={18} />
-                    </div>
-
-                    <div>
-                      <h4>{feature.title}</h4>
-                      <p>{feature.description}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="project-tech">
-              {[
-                "Python",
-                "Streamlit",
-                "Flask",
-                "Machine Learning",
-                "CNN",
-                "TensorFlow",
-              ].map((tech) => (
-                <span key={tech}>{tech}</span>
-              ))}
-            </div>
-
-            <div className="project-actions">
-              <a
-                href="https://github.com/TejasTalele23/Autism-Detection-System"
-                target="_blank"
-                rel="noreferrer"
-                className="project-github"
-              >
-                <GithubIcon />
-                View on GitHub
-                <ArrowUpRight size={17} />
-              </a>
-            </div>
-          </div>
-
-          <div className="project-visual">
-            <div className="project-visual-header">
-              <span className="visual-dot"></span>
-              <span>ASD SCREENING SYSTEM</span>
-              <span className="visual-live">PROJECT</span>
-            </div>
-
-            <div className="project-visual-body">
-              <div className="visual-main-icon">
-                <BrainCircuit size={65} strokeWidth={1.2} />
-              </div>
-
-              <p className="visual-title">
-                Multimodal Analysis
-              </p>
-
-              <p className="visual-subtitle">
-                Facial + Behavioral Assessment
-              </p>
-
-              <div className="visual-analysis">
-                <div>
-                  <span>FACIAL ANALYSIS</span>
-                  <div className="visual-bar">
-                    <span style={{ width: "85%" }}></span>
-                  </div>
-                </div>
-
-                <div>
-                  <span>QUESTIONNAIRE</span>
-                  <div className="visual-bar">
-                    <span style={{ width: "72%" }}></span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="visual-footer">
-                <span>ML MODEL</span>
-                <span>DEEP LEARNING MODEL</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p className="project-disclaimer">
-          This application is intended for preliminary
-          screening and awareness, not as a substitute
-          for professional medical diagnosis.
-        </p>
-      </motion.article>
+        <ProjectCard
+          number="002"
+          status="Academic Project"
+          category="MACHINE LEARNING / DEEP LEARNING"
+          title="Autism Spectrum Disorder"
+          highlightedTitle="Prediction System"
+          description="A web-based multimodal screening application designed to support early ASD risk assessment using facial image analysis and behavioral questionnaire data."
+          features={asdFeatures}
+          technologies={[
+            "Python",
+            "Streamlit",
+            "Flask",
+            "Machine Learning",
+            "CNN",
+            "TensorFlow",
+          ]}
+          github="https://github.com/TejasTalele23/Autism-Detection-System"
+          disclaimer="This application is intended for preliminary screening and awareness, not as a substitute for professional medical diagnosis."
+        >
+          <ASDPreview />
+        </ProjectCard>
+      </div>
     </section>
   );
 }
